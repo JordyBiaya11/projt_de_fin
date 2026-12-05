@@ -3,18 +3,30 @@
 {% block title %}Inventaire - NetScan{% endblock %}
 
 {% block content %}
-    <div class="page-header">
-        <h2>Inventaire réseau</h2>
-        <p>Liste des équipements détectés et sauvegardés.</p>
+    <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-end;">
+        <div>
+            <h2>Inventaire réseau</h2>
+            <p>Liste des équipements détectés et sauvegardés.</p>
+        </div>
+        <a href="{{ url_for('main.export_csv') }}" class="btn">Exporter en CSV</a>
     </div>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% with messages = get_flashed_messages() %}
         {% if messages %}
-            {% for category, message in messages %}
+            {% for message in messages %}
                 <p style="color: var(--accent); font-size: 0.85rem; margin-bottom: 16px;">> {{ message }}</p>
             {% endfor %}
         {% endif %}
     {% endwith %}
+
+    <!-- Barre de recherche -->
+    <form method="GET" action="{{ url_for('main.inventory') }}" style="display: flex; gap: 8px; margin-bottom: 20px;">
+        <input type="text" name="search" value="{{ search }}" class="input-field" placeholder="Rechercher par IP, MAC, nom ou type..." style="max-width: 350px;">
+        <button type="submit" class="btn">Rechercher</button>
+        {% if search %}
+            <a href="{{ url_for('main.inventory') }}" class="btn" style="color: var(--danger); border-color: var(--danger);">Effacer</a>
+        {% endif %}
+    </form>
 
     <table>
         <thead>
@@ -44,15 +56,15 @@
                         {% endif %}
                     </td>
                     <td style="display: flex; gap: 8px;">
-    <a href="{{ url_for('main.device_detail', device_id=device.id) }}" class="btn" style="padding: 4px 8px; font-size: 0.75rem;">Éditer</a>
-    
-    <form method="POST" action="{{ url_for('main.delete_device', device_id=device.id) }}" onsubmit="return confirm('Supprimer cet équipement de l\'inventaire ?');" style="margin: 0;">
-        <button type="submit" class="btn" style="padding: 4px 8px; font-size: 0.75rem; color: var(--danger); border-color: var(--danger);">Supprimer</button>
-    </form>
-</td>
+                        <a href="{{ url_for('main.device_detail', device_id=device.id) }}" class="btn" style="padding: 4px 8px; font-size: 0.75rem;">Éditer</a>
+                        
+                        <form method="POST" action="{{ url_for('main.delete_device', device_id=device.id) }}" onsubmit="return confirm('Supprimer cet équipement de l\'inventaire ?');" style="margin: 0;">
+                            <button type="submit" class="btn" style="padding: 4px 8px; font-size: 0.75rem; color: var(--danger); border-color: var(--danger);">Supprimer</button>
+                        </form>
+                    </td>
                 </tr>
             {% else %}
-                <tr><td colspan="6" style="text-align:center; color: var(--text-muted);">Aucun équipement enregistré. Lancez un scan.</td></tr>
+                <tr><td colspan="6" style="text-align:center; color: var(--text-muted);">Aucun équipement trouvé.</td></tr>
             {% endfor %}
         </tbody>
     </table>

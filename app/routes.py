@@ -1,4 +1,6 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash
+import csv
+import io
+from flask import Blueprint, render_template, request, redirect, url_for, flash, Response
 from app.scanner import scan_network
 from app import models
 
@@ -29,8 +31,9 @@ def scan():
 
 @bp.route("/inventory")
 def inventory():
-    devices = models.get_all_devices()
-    return render_template("inventory.html", devices=devices)
+    search = request.args.get("search", "").strip()
+    devices = models.get_all_devices(search if search else None)
+    return render_template("inventory.html", devices=devices, search=search)
 
 @bp.route("/device/<int:device_id>", methods=["GET", "POST"])
 def device_detail(device_id):
@@ -51,3 +54,28 @@ def delete_device(device_id):
     models.delete_device(device_id)
     flash("Équipement supprimé de l'inventaire.", "success")
     return redirect(url_for('main.inventory'))
+
+@bp.route("/export")
+def export_csv():
+    devices = models.get_all_devices()
+    
+    output = io.StringIO()
+    writer = csv.writer(output, delimiter=';')
+    
+    writer.writerow(['ID', 'Adresse IP', 'Adresse MAC', 'Nom personnalise', 'Type', 'Statut', 'Premiere detection', 'Derniere detection'])
+    
+    for d in devices:
+        writer.writerow([
+            d['id'], 
+            d['ip'], 
+            d['mac'], 
+            d['custom_name'], 
+            d['device_type'], 
+            d['status'], 
+            d['first_seen'],
+            d['last_seen']
+        ])
+    
+    response = Response(output.getvalue(), mimetype='text/csv')
+    response.headers["Content-Disposition"] = "attachment; filename=inventaire_netscan.csv"
+    return response

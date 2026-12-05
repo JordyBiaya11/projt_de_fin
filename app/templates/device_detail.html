@@ -8,6 +8,11 @@
         <p>ID: {{ device.id }} - IP: {{ device.ip }}</p>
     </div>
 
+    <div style="margin-bottom: 24px; color: var(--text-muted); font-size: 0.85rem;">
+        <p>Première détection : <span style="color: var(--text-bright);">{{ device.first_seen }}</span></p>
+        <p>Dernière détection : <span style="color: var(--text-bright);">{{ device.last_seen }}</span></p>
+    </div>
+
     <form method="POST" style="max-width: 500px;">
         <div style="margin-bottom: 16px;">
             <label class="stat-label" style="display:block; margin-bottom:4px;">Nom personnalisé</label>

@@ -7,5 +7,6 @@ CREATE TABLE devices (
     custom_name TEXT,
     device_type TEXT,
     status TEXT,
+    first_seen TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     last_seen TIMESTAMP
 );
