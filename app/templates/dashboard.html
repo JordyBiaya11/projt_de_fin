@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de bord - NetScan{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <h2>Tableau de bord</h2>
+        <p>Vue d'ensemble de votre réseau local.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-item">
+            <div class="stat-label">Équipements connus</div>
+            <div class="stat-value">{{ stats.total }}</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-label">En ligne</div>
+            <div class="stat-value text-success">{{ stats.online }}</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-label">Hors ligne</div>
+            <div class="stat-value text-danger">{{ stats.offline }}</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-label">Dernier scan</div>
+            <div class="stat-value" style="font-size: 1rem; color: var(--text-muted);">{{ stats.last_scan }}</div>
+        </div>
+    </div>
+
+    <div class="actions-grid">
+        <div class="action-block">
+            <div>
+                <h3>Découverte</h3>
+                <p>Lancez un scan pour détecter les adresses IP et MAC des équipements présents.</p>
+            </div>
+            <div>
+                <a href="{{ url_for('main.scan') }}" class="btn btn-primary">Lancer un scan</a>
+            </div>
+        </div>
+
+        <div class="action-block">
+            <div>
+                <h3>Inventaire</h3>
+                <p>Consultez la liste des équipements connus, renommez-les et classez-les par type.</p>
+            </div>
+            <div>
+                <a href="{{ url_for('main.inventory') }}" class="btn">Ouvrir l'inventaire</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

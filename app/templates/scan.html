@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Scan - NetScan{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <h2>Scanner réseau</h2>
+        <p>Découverte des hôtes actifs sur un sous-réseau.</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('main.scan') }}" id="scan-form" style="display: flex; gap: 16px; align-items: flex-end; margin-bottom: 32px;">
+        <div style="flex: 1; max-width: 250px;">
+            <label for="cidr" class="stat-label" style="display: block; margin-bottom: 4px;">Sous-réseau (CIDR)</label>
+            <input type="text" id="cidr" name="cidr" value="{{ cidr or '192.168.1.0/24' }}" class="input-field" required>
+        </div>
+        <button type="submit" id="scan-btn" class="btn btn-primary">Lancer le scan</button>
+    </form>
+
+    <!-- Zone de chargement Lottie -->
+    <div id="loading-zone" style="display: none; text-align: center; padding: 40px 0;">
+        <div id="lottie-container" style="width: 200px; height: 200px; margin: 0 auto;"></div>
+        <p style="color: var(--accent); font-size: 0.9rem; margin-top: 16px;">[ SCAN EN COURS... ]</p>
+    </div>
+
+    {% if error %}
+        <p style="color: var(--danger); font-size: 0.85rem; margin-bottom: 24px;">Erreur : {{ error }}</p>
+    {% endif %}
+
+    {% if results is not none %}
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px;">
+            > {{ results|length }} équipement(s) détecté(s) sur {{ cidr }}.
+        </p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Adresse IP</th>
+                    <th>Adresse MAC</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for host in results %}
+                    <tr>
+                        <td>{{ host.ip }}</td>
+                        <td>{{ host.mac }}</td>
+                        <td>
+                            {% if host.status == 'online' %}
+                                <span class="text-success">[ ONLINE ]</span>
+                            {% else %}
+                                <span class="text-danger">[ OFFLINE ]</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="3" style="text-align:center; color: var(--text-muted);">Aucun équipement détecté.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const form = document.getElementById("scan-form");
+    const btn = document.getElementById("scan-btn");
+    const loadingZone = document.getElementById("loading-zone");
+    const lottieContainer = document.getElementById("lottie-container");
+
+    form.addEventListener("submit", function() {
+        btn.disabled = true;
+        btn.textContent = "Scan en cours...";
+        btn.style.opacity = "0.5";
+        btn.style.cursor = "not-allowed";
+
+        loadingZone.style.display = "block";
+
+        lottie.loadAnimation({
+            container: lottieContainer,
+            renderer: 'svg',
+            loop: true,
+            autoplay: true,
+            path: "{{ url_for('static', filename='lottie/scan.json') }}"
+        });
+    });
+});
+</script>
+{% endblock %}

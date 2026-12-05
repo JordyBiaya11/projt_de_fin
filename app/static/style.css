@@ -1,0 +1,228 @@
+:root {
+    --bg-main: #050505;
+    --bg-panel: #0a0a0a;
+    --border: #222222;
+    --text-main: #d1d5db;
+    --text-bright: #ffffff;
+    --text-muted: #6b7280;
+    --accent: #10b981; /* Vert terminal */
+    --danger: #ef4444; /* Rouge alerte */
+    --font-mono: 'Consolas', 'Courier New', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-mono);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header plat, sans artifice */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    height: 50px;
+    background-color: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 {
+    font-size: 1rem;
+    color: var(--text-bright);
+    font-weight: normal;
+}
+
+.topbar nav {
+    display: flex;
+    gap: 20px;
+}
+
+.topbar nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+.topbar nav a:hover {
+    color: var(--text-bright);
+}
+
+/* Layout principal */
+.container {
+    flex: 1;
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+/* En-tête de page */
+.page-header {
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed var(--border);
+}
+
+.page-header h2 {
+    font-size: 1.2rem;
+    font-weight: normal;
+    color: var(--text-bright);
+}
+
+.page-header p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+/* Boutons style ligne de commande */
+.btn {
+    display: inline-block;
+    padding: 6px 14px;
+    background-color: transparent;
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.1s;
+}
+
+.btn:hover {
+    border-color: var(--text-muted);
+    background-color: #111;
+}
+
+.btn-primary {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-primary:hover {
+    background-color: rgba(16, 185, 129, 0.1);
+}
+
+/* Grille de statistiques sans cartes */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--border);
+    margin-bottom: 32px;
+}
+
+.stat-item {
+    padding: 20px;
+    border-right: 1px solid var(--border);
+}
+
+.stat-item:last-child {
+    border-right: none;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    color: var(--text-bright);
+}
+
+.text-success { color: var(--accent); }
+.text-danger { color: var(--danger); }
+
+/* Actions du dashboard sans cartes */
+.actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.action-block {
+    border: 1px solid var(--border);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.action-block h3 {
+    font-size: 0.95rem;
+    color: var(--text-bright);
+    margin-bottom: 8px;
+    font-weight: normal;
+}
+
+.action-block p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+}
+
+/* Formulaires */
+.input-field {
+    width: 100%;
+    padding: 8px 12px;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border);
+    color: var(--text-bright);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.input-field:focus {
+    border-color: var(--text-muted);
+}
+
+/* Tableaux */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+}
+
+th {
+    background-color: var(--bg-panel);
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    font-weight: normal;
+}
+
+td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td { background-color: #0a0a0a; }
+
+/* Footer discret */
+.footer {
+    text-align: center;
+    padding: 16px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    border-top: 1px solid var(--border);
+    background-color: var(--bg-panel);
+}

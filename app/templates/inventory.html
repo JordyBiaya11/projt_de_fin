@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Inventaire - NetScan{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <h2>Inventaire réseau</h2>
+        <p>Liste des équipements détectés et sauvegardés.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <p style="color: var(--accent); font-size: 0.85rem; margin-bottom: 16px;">> {{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Adresse IP</th>
+                <th>Adresse MAC</th>
+                <th>Type</th>
+                <th>Statut</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for device in devices %}
+                <tr>
+                    <td style="color: var(--text-bright); font-weight: bold;">
+                        {{ device.custom_name if device.custom_name else 'Non renommé' }}
+                    </td>
+                    <td>{{ device.ip }}</td>
+                    <td>{{ device.mac }}</td>
+                    <td>{{ device.device_type }}</td>
+                    <td>
+                        {% if device.status == 'online' %}
+                            <span class="text-success">[ ONLINE ]</span>
+                        {% else %}
+                            <span class="text-danger">[ OFFLINE ]</span>
+                        {% endif %}
+                    </td>
+                    <td style="display: flex; gap: 8px;">
+    <a href="{{ url_for('main.device_detail', device_id=device.id) }}" class="btn" style="padding: 4px 8px; font-size: 0.75rem;">Éditer</a>
+    
+    <form method="POST" action="{{ url_for('main.delete_device', device_id=device.id) }}" onsubmit="return confirm('Supprimer cet équipement de l\'inventaire ?');" style="margin: 0;">
+        <button type="submit" class="btn" style="padding: 4px 8px; font-size: 0.75rem; color: var(--danger); border-color: var(--danger);">Supprimer</button>
+    </form>
+</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6" style="text-align:center; color: var(--text-muted);">Aucun équipement enregistré. Lancez un scan.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

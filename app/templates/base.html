@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}NetScan{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <h1>netscan</h1>
+        <nav>
+            <a href="{{ url_for('main.dashboard') }}">Tableau de bord</a>
+            <a href="{{ url_for('main.scan') }}">Scan</a>
+            <a href="{{ url_for('main.inventory') }}">Inventaire</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        Projet L3 Génie Logiciel &mdash; Scanner &amp; Inventaire Réseau
+    </footer>
+      {% block scripts %}{% endblock %}
+</body>
+</html>

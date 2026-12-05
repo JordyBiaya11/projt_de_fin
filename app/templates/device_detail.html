@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Éditer - NetScan{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <h2>Modifier l'équipement</h2>
+        <p>ID: {{ device.id }} - IP: {{ device.ip }}</p>
+    </div>
+
+    <form method="POST" style="max-width: 500px;">
+        <div style="margin-bottom: 16px;">
+            <label class="stat-label" style="display:block; margin-bottom:4px;">Nom personnalisé</label>
+            <input type="text" name="custom_name" value="{{ device.custom_name }}" class="input-field" placeholder="Ex: Box Internet Salon">
+        </div>
+
+        <div style="margin-bottom: 24px;">
+            <label class="stat-label" style="display:block; margin-bottom:4px;">Type d'équipement</label>
+            <select name="device_type" class="input-field">
+                <option value="Inconnu" {% if device.device_type == 'Inconnu' %}selected{% endif %}>Inconnu</option>
+                <option value="Routeur" {% if device.device_type == 'Routeur' %}selected{% endif %}>Routeur</option>
+                <option value="Serveur" {% if device.device_type == 'Serveur' %}selected{% endif %}>Serveur</option>
+                <option value="PC" {% if device.device_type == 'PC' %}selected{% endif %}>PC</option>
+                <option value="Imprimante" {% if device.device_type == 'Imprimante' %}selected{% endif %}>Imprimante</option>
+                <option value="Mobile" {% if device.device_type == 'Mobile' %}selected{% endif %}>Mobile</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a href="{{ url_for('main.inventory') }}" class="btn" style="margin-left: 8px;">Annuler</a>
+    </form>
+{% endblock %}
